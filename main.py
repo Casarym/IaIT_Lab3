@@ -10,41 +10,27 @@ class MooreMachine:
             "S4": "Сообщение об ошибке"
         }
         self.transitions = {
-            "S0": {"C": "S1", "K": "S4", "N": "S4",
-                   "M": "S4", "D": "S4", "X": "S0"},
-            "S1": {"C": "S4", "K": "S2", "N": "S4",
-                   "M": "S4", "D": "S4", "X": "S0"},
-            "S2": {"C": "S4", "K": "S4", "N": "S4",
-                   "M": "S3", "D": "S4", "X": "S0"},
-            "S3": {"C": "S4", "K": "S4", "N": "S4",
-                   "M": "S4", "D": "S0", "X": "S0"},
-            "S4": {"C": "S4", "K": "S4", "N": "S4",
-                   "M": "S4", "D": "S4", "X": "S0"}
+            "S0": {"C": "S1", "K": "S4", "N": "S4","M": "S4", "D": "S4", "X": "S0"},
+            "S1": {"C": "S4", "K": "S2", "N": "S4","M": "S4", "D": "S4", "X": "S0"},
+            "S2": {"C": "S4", "K": "S4", "N": "S4","M": "S3", "D": "S4", "X": "S0"},
+            "S3": {"C": "S4", "K": "S4", "N": "S4","M": "S4", "D": "S0", "X": "S0"},
+            "S4": {"C": "S4", "K": "S4", "N": "S4","M": "S4", "D": "S4", "X": "S0"}
         }
     def get_output(self):
         return self.outputs[self.state]
     def process(self, event):
-        if event not in self.transitions[self.state]:
-            raise ValueError("Неизвестное событие")
         self.state = self.transitions[self.state][event]
-
         return self.get_output()
 
 class MealyMachine:
     def __init__(self):
         self.state = "S0"
-
         self.transitions = {
-            "S0": {"C": "S1", "K": "S4", "N": "S4",
-                   "M": "S4", "D": "S4", "X": "S0"},
-            "S1": {"C": "S4", "K": "S2", "N": "S4",
-                   "M": "S4", "D": "S4", "X": "S0"},
-            "S2": {"C": "S4", "K": "S4", "N": "S4",
-                   "M": "S3", "D": "S4", "X": "S0"},
-            "S3": {"C": "S4", "K": "S4", "N": "S4",
-                   "M": "S4", "D": "S0", "X": "S0"},
-            "S4": {"C": "S4", "K": "S4", "N": "S4",
-                   "M": "S4", "D": "S4", "X": "S0"}
+            "S0": {"C": "S1", "K": "S4", "N": "S4","M": "S4", "D": "S4", "X": "S0"},
+            "S1": {"C": "S4", "K": "S2", "N": "S4","M": "S4", "D": "S4", "X": "S0"},
+            "S2": {"C": "S4", "K": "S4", "N": "S4","M": "S3", "D": "S4", "X": "S0"},
+            "S3": {"C": "S4", "K": "S4", "N": "S4","M": "S4", "D": "S0", "X": "S0"},
+            "S4": {"C": "S4", "K": "S4", "N": "S4","M": "S4", "D": "S4", "X": "S0"}
         }
 
     def process(self, event):
@@ -146,4 +132,3 @@ events = [
 ]
 machine = TuringMachine(events)
 machine.run()
-
